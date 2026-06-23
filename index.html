@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TaskFlow Pro is a premium task management web application with filtering, sorting, dark mode, and local storage." />
+  <title>TaskFlow Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-shape bg-shape-1" aria-hidden="true"></div>
+  <div class="bg-shape bg-shape-2" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top" aria-label="TaskFlow Pro home">
+        <span class="brand-mark"><i class="fa-solid fa-bolt"></i></span>
+        <span class="brand-text">TaskFlow Pro</span>
+      </a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+        <i class="fa-solid fa-moon"></i>
+        <span>Dark Mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Smart task management for modern teams</span>
+          <h1>TaskFlow Pro</h1>
+          <p class="hero-text">Organize priorities, keep deadlines visible, and move through your day with a clean dashboard built for clarity and speed.</p>
+          <div class="hero-pills" aria-label="Key benefits">
+            <span><i class="fa-solid fa-check"></i> Local storage</span>
+            <span><i class="fa-solid fa-check"></i> Dark mode</span>
+            <span><i class="fa-solid fa-check"></i> Fast filters</span>
+          </div>
+        </div>
+        <aside class="hero-panel glass-card" aria-label="Product snapshot">
+          <div class="hero-panel-top">
+            <div>
+              <p class="panel-label">Today</p>
+              <h2>Stay focused on what matters</h2>
+            </div>
+            <div class="panel-icon"><i class="fa-solid fa-layer-group"></i></div>
+          </div>
+          <div class="hero-panel-stat">
+            <strong id="heroCompletion">0%</strong>
+            <span>Completion rate</span>
+          </div>
+          <ul class="mini-list" aria-label="Capabilities">
+            <li><i class="fa-solid fa-circle-check"></i> Create and edit tasks instantly</li>
+            <li><i class="fa-solid fa-circle-check"></i> Sort by date, priority, or recency</li>
+            <li><i class="fa-solid fa-circle-check"></i> Keep progress saved after refresh</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="glass-card task-form-card">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">Create Task</span>
+              <h2>Capture work in seconds</h2>
+            </div>
+            <p>Enter a title, deadline, and priority to keep the next action visible.</p>
+          </div>
+          <div class="form-message" id="formMessage" role="status" aria-live="polite" hidden></div>
+          <form id="taskForm" novalidate>
+            <div class="form-grid">
+              <div class="field field-span-2">
+                <label for="title">Task Title <span aria-hidden="true">*</span></label>
+                <input type="text" id="title" name="title" autocomplete="off" placeholder="e.g. Prepare client proposal" />
+              </div>
+              <div class="field field-span-2">
+                <label for="description">Task Description</label>
+                <textarea id="description" name="description" rows="4" placeholder="Add context, notes, or subtasks"></textarea>
+              </div>
+              <div class="field">
+                <label for="dueDate">Due Date <span aria-hidden="true">*</span></label>
+                <input type="date" id="dueDate" name="dueDate" />
+              </div>
+              <div class="field">
+                <label for="priority">Priority</label>
+                <select id="priority" name="priority">
+                  <option value="low">Low</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="high">High</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="button primary" type="submit" id="submitButton">
+                <i class="fa-solid fa-plus"></i>
+                <span>Add Task</span>
+              </button>
+              <button class="button ghost" type="button" id="cancelEditButton" hidden>
+                <i class="fa-solid fa-rotate-left"></i>
+                <span>Cancel Edit</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section stats-section">
+      <div class="container">
+        <div class="stats-grid">
+          <article class="glass-card stat-card stat-card-total">
+            <div class="stat-icon"><i class="fa-solid fa-list-check"></i></div>
+            <div>
+              <span class="stat-label">Total Tasks</span>
+              <strong id="totalTasks">0</strong>
+            </div>
+          </article>
+          <article class="glass-card stat-card stat-card-active">
+            <div class="stat-icon"><i class="fa-solid fa-circle-play"></i></div>
+            <div>
+              <span class="stat-label">Active Tasks</span>
+              <strong id="activeTasks">0</strong>
+            </div>
+          </article>
+          <article class="glass-card stat-card stat-card-completed">
+            <div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div>
+            <div>
+              <span class="stat-label">Completed Tasks</span>
+              <strong id="completedTasks">0</strong>
+            </div>
+          </article>
+          <article class="glass-card stat-card stat-card-rate">
+            <div class="stat-icon"><i class="fa-solid fa-chart-line"></i></div>
+            <div>
+              <span class="stat-label">Completion Percentage</span>
+              <strong id="completionRate">0%</strong>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="glass-card controls-card">
+          <div class="controls-grid" role="search">
+            <div class="field control-field">
+              <label for="searchInput">Search Tasks</label>
+              <div class="input-icon-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" id="searchInput" placeholder="Search by task title" />
+              </div>
+            </div>
+            <div class="field control-field">
+              <label for="filterSelect">Filter</label>
+              <select id="filterSelect">
+                <option value="all">All Tasks</option>
+                <option value="active">Active Tasks</option>
+                <option value="completed">Completed Tasks</option>
+                <option value="high">High Priority</option>
+                <option value="medium">Medium Priority</option>
+                <option value="low">Low Priority</option>
+              </select>
+            </div>
+            <div class="field control-field">
+              <label for="sortSelect">Sort By</label>
+              <select id="sortSelect">
+                <option value="newest">Newest</option>
+                <option value="oldest">Oldest</option>
+                <option value="dueDate">Due Date</option>
+                <option value="priority">Priority</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tasks-section">
+      <div class="container">
+        <div class="section-heading tasks-heading">
+          <div>
+            <span class="section-kicker">Task Board</span>
+            <h2>Manage your priorities</h2>
+          </div>
+          <p id="taskCountLabel">0 tasks</p>
+        </div>
+
+        <div id="emptyState" class="empty-state glass-card" hidden>
+          <div class="empty-illustration" aria-hidden="true">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="empty-icon"><i class="fa-solid fa-inbox"></i></div>
+          </div>
+          <h3>No tasks found</h3>
+          <p>Try adjusting your search, filter, or sort settings, or create a new task to get started.</p>
+        </div>
+
+        <div id="taskList" class="task-list" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <template id="taskCardTemplate">
+    <article class="glass-card task-card">
+      <div class="task-card-header">
+        <div class="task-title-wrap">
+          <span class="priority-badge"></span>
+          <h3 class="task-title"></h3>
+        </div>
+        <button class="task-complete-toggle" type="button"></button>
+      </div>
+      <p class="task-description"></p>
+      <div class="task-meta">
+        <span class="task-date"><i class="fa-regular fa-calendar"></i> <span></span></span>
+        <span class="task-status"></span>
+      </div>
+      <div class="task-actions">
+        <button class="button secondary task-edit-button" type="button">
+          <i class="fa-solid fa-pen-to-square"></i>
+          <span>Edit</span>
+        </button>
+        <button class="button danger task-delete-button" type="button">
+          <i class="fa-solid fa-trash-can"></i>
+          <span>Delete</span>
+        </button>
+      </div>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
